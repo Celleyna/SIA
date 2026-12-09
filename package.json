@@ -1,0 +1,18 @@
+{
+  "name": "campact",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CAMPACT - Campus Payment Transaction Integration System for PUP San Pedro (with DemoWallet mock payment API)",
+  "scripts": {
+    "test": "node tests/qa/run-all.cjs --start",
+    "test:running": "node tests/qa/run-all.cjs",
+    "lint:php": "find . -name '*.php' -not -path './node_modules/*' -print0 | xargs -0 -n1 php -l",
+    "dev": "./scripts/dev.sh"
+  },
+  "engines": { "node": ">=18" },
+  "devDependencies": {
+    "jsqr": "1.4.0",
+    "playwright": "^1.63.0",
+    "pngjs": "7.0.0"
+  }
+}

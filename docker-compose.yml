@@ -1,0 +1,51 @@
+# docker compose up --build
+#   CAMPACT     http://localhost:8080   (demo logins: admin/admin123, accounting/accounting123, registrar/registrar123, student/student123)
+#   DemoWallet  http://localhost:8765
+# LOCAL DEMO ONLY: the demo passwords are public. Set CAMPACT_DB_PASSWORD in .env and do not expose these ports to the internet.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: demowallet_app
+      POSTGRES_PASSWORD: ${CAMPACT_DB_PASSWORD:-campact-demo-password}
+      POSTGRES_DB: campact_dev
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Run once, on first start, in this order, as the owning role.
+      - ./api/mock-payment/database/schema.sql:/docker-entrypoint-initdb.d/01-demowallet.sql:ro
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/02-campact.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U demowallet_app -d campact_dev"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    # No published port: only the two apps can reach the database.
+
+  wallet:
+    build: .
+    command: php -S 0.0.0.0:8765 -t api/mock-payment/public api/mock-payment/router.php
+    environment:
+      MOCK_WALLET_PG_DSN: pgsql:host=db;port=5432;dbname=campact_dev
+      MOCK_WALLET_PG_USER: demowallet_app
+      MOCK_WALLET_PG_PASSWORD: ${CAMPACT_DB_PASSWORD:-campact-demo-password}
+    depends_on:
+      db: { condition: service_healthy }
+    ports: ["8765:8765"]
+
+  campact:
+    build: .
+    command: sh -c "php backend/seed-demo-accounts.php; exec php -S 0.0.0.0:8080 router.php"
+    environment:
+      CAMPACT_PG_DSN: pgsql:host=db;port=5432;dbname=campact_dev
+      CAMPACT_PG_USER: demowallet_app
+      CAMPACT_PG_PASSWORD: ${CAMPACT_DB_PASSWORD:-campact-demo-password}
+      CAMPACT_DEMO_SEED_HOST: db        # lets the demo seeder talk to the private db container
+      CAMPACT_DEMOWALLET_URL: http://localhost:8765/   # the address your BROWSER uses for DemoWallet
+      CAMPACT_TIMEZONE: Asia/Manila
+    depends_on:
+      db: { condition: service_healthy }
+      wallet: { condition: service_started }
+    ports: ["8080:8080"]
+
+volumes:
+  pgdata:

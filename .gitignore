@@ -1,0 +1,11 @@
+node_modules/
+.env
+*.log
+*.zip
+api/mock-payment/tests/.data/
+api/mock-payment/.data/
+tests/qa/results/*
+!tests/qa/results/.gitkeep
+test-results/
+playwright-report/
+.DS_Store

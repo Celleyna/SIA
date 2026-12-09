@@ -1,0 +1,5 @@
+.git
+node_modules
+tests/qa/results
+api/mock-payment/tests/.data
+*.zip
