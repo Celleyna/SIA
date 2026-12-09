@@ -1,0 +1,206 @@
+{
+  "suite": "wallet-api",
+  "finished": "2026-12-09T07:36:44.015Z",
+  "results": [
+    {
+      "id": "TC-WAL-001",
+      "title": "Health endpoint reports simulation + PostgreSQL storage",
+      "status": "PASS",
+      "ms": 8
+    },
+    {
+      "id": "TC-WAL-002",
+      "title": "Responses carry no-store and nosniff headers",
+      "status": "PASS",
+      "ms": 14
+    },
+    {
+      "id": "TC-WAL-003",
+      "title": "Unknown route -> 404 JSON; unsupported method -> 404 JSON (no stack trace)",
+      "status": "PASS",
+      "ms": 19
+    },
+    {
+      "id": "TC-WAL-004",
+      "title": "Malformed JSON -> 400, oversize body -> 413",
+      "status": "FAIL",
+      "ms": 22,
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "id": "TC-WAL-010",
+      "title": "Missing / malformed / wrong tokens -> 401",
+      "status": "PASS",
+      "ms": 33
+    },
+    {
+      "id": "TC-WAL-011",
+      "title": "Token of one wallet cannot read another wallet's receipt",
+      "status": "PASS",
+      "ms": 19
+    },
+    {
+      "id": "TC-WAL-012",
+      "title": "Cash-in amount 0 -> 422",
+      "status": "PASS",
+      "ms": 11
+    },
+    {
+      "id": "TC-WAL-013",
+      "title": "Cash-in amount 1 -> 200",
+      "status": "PASS",
+      "ms": 12
+    },
+    {
+      "id": "TC-WAL-014",
+      "title": "Cash-in amount 1000000 -> 200",
+      "status": "PASS",
+      "ms": 13
+    },
+    {
+      "id": "TC-WAL-015",
+      "title": "Cash-in amount 1000001 -> 422",
+      "status": "PASS",
+      "ms": 10
+    },
+    {
+      "id": "TC-WAL-016",
+      "title": "Cash-in amount -5 -> 422",
+      "status": "PASS",
+      "ms": 10
+    },
+    {
+      "id": "TC-WAL-017",
+      "title": "Cash-in amount 2.5 -> 422",
+      "status": "PASS",
+      "ms": 12
+    },
+    {
+      "id": "TC-WAL-018",
+      "title": "Cash-in amount \"10\" -> 422",
+      "status": "PASS",
+      "ms": 13
+    },
+    {
+      "id": "TC-WAL-019",
+      "title": "Cash-in amount true -> 422",
+      "status": "PASS",
+      "ms": 12
+    },
+    {
+      "id": "TC-WAL-020",
+      "title": "Cash-in amount null -> 422",
+      "status": "PASS",
+      "ms": 11
+    },
+    {
+      "id": "TC-WAL-021",
+      "title": "Wallet credit ceiling (1,000,000,000) enforced",
+      "status": "PASS",
+      "ms": 10611
+    },
+    {
+      "id": "TC-WAL-030",
+      "title": "Transfer rejects self, unknown recipient, insufficient funds",
+      "status": "PASS",
+      "ms": 59
+    },
+    {
+      "id": "TC-WAL-031",
+      "title": "Transfer moves exact credits and history records both sides",
+      "status": "PASS",
+      "ms": 85
+    },
+    {
+      "id": "TC-WAL-040",
+      "title": "Missing or malformed Idempotency-Key on a state change -> 422",
+      "status": "PASS",
+      "ms": 22
+    },
+    {
+      "id": "TC-WAL-041",
+      "title": "Same key + same body replays the original result once; different body -> 409",
+      "status": "PASS",
+      "ms": 93
+    },
+    {
+      "id": "TC-WAL-042",
+      "title": "Same key used by two different wallets does not collide",
+      "status": "PASS",
+      "ms": 68
+    },
+    {
+      "id": "TC-WAL-050",
+      "title": "Payment request lifecycle: pending -> paid; double pay -> 409; owner-only cancel",
+      "status": "PASS",
+      "ms": 73
+    },
+    {
+      "id": "TC-WAL-051",
+      "title": "A non-owner cannot cancel; a cancelled request cannot be paid",
+      "status": "PASS",
+      "ms": 53
+    },
+    {
+      "id": "TC-WAL-052",
+      "title": "Paying an unknown / malformed code -> 404",
+      "status": "PASS",
+      "ms": 34
+    },
+    {
+      "id": "TC-WAL-053",
+      "title": "Request list is private to its merchant and ordered newest first",
+      "status": "PASS",
+      "ms": 92
+    },
+    {
+      "id": "TC-WAL-060",
+      "title": "Register validation: username charset/length, password 8-72 bytes, display name",
+      "status": "PASS",
+      "ms": 79
+    },
+    {
+      "id": "TC-WAL-061",
+      "title": "Register -> login (case-insensitive username) -> duplicate rejected -> logout revokes only that session",
+      "status": "PASS",
+      "ms": 198
+    },
+    {
+      "id": "TC-WAL-062",
+      "title": "Unknown user and wrong password are indistinguishable (same status and message)",
+      "status": "PASS",
+      "ms": 326
+    },
+    {
+      "id": "TC-WAL-063",
+      "title": "Unknown-user login costs about as much as a wrong-password login (no timing oracle)",
+      "status": "FAIL",
+      "ms": 1719,
+      "error": "known 75ms vs unknown 266ms"
+    },
+    {
+      "id": "TC-WAL-070",
+      "title": "20 parallel payments of ONE request code -> exactly one succeeds, merchant credited once",
+      "status": "PASS",
+      "ms": 381
+    },
+    {
+      "id": "TC-WAL-071",
+      "title": "No double-spend: 10 parallel transfers of 60 from a 100 balance -> one succeeds",
+      "status": "PASS",
+      "ms": 171
+    },
+    {
+      "id": "TC-WAL-072",
+      "title": "15 parallel retries with the SAME idempotency key apply once and return one reference",
+      "status": "PASS",
+      "ms": 203
+    },
+    {
+      "id": "TC-WAL-073",
+      "title": "40 parallel distinct cash-ins sum exactly (no lost updates)",
+      "status": "PASS",
+      "ms": 585
+    }
+  ]
+}

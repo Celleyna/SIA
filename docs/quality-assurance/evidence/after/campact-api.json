@@ -1,0 +1,220 @@
+{
+  "suite": "campact-api",
+  "finished": "2026-12-09T07:41:21.531Z",
+  "results": [
+    {
+      "id": "TC-CAM-001",
+      "title": "Health reports database latency and DemoWallet storage status",
+      "status": "PASS",
+      "ms": 9
+    },
+    {
+      "id": "TC-CAM-008",
+      "title": "Database session runs on campus time (Asia/Manila) so \"today\", weekly and OR-year figures are correct",
+      "status": "PASS",
+      "ms": 6
+    },
+    {
+      "id": "TC-CAM-002",
+      "title": "Security headers present (no-store, nosniff, X-Frame-Options DENY)",
+      "status": "PASS",
+      "ms": 4
+    },
+    {
+      "id": "TC-CAM-003",
+      "title": "CSRF guard: POST without X-CAMPACT-Request or without JSON content-type -> 415",
+      "status": "PASS",
+      "ms": 5
+    },
+    {
+      "id": "TC-CAM-004",
+      "title": "Malformed JSON / JSON array -> 400; oversize -> 413; PUT/DELETE -> 405",
+      "status": "PASS",
+      "ms": 5
+    },
+    {
+      "id": "TC-CAM-005",
+      "title": "Every protected route rejects an anonymous caller with 401",
+      "status": "PASS",
+      "ms": 71
+    },
+    {
+      "id": "TC-CAM-006",
+      "title": "Source, schema, tests and the mock API are not served over HTTP",
+      "status": "PASS",
+      "ms": 6
+    },
+    {
+      "id": "TC-CAM-007",
+      "title": "Session cookie is HttpOnly + SameSite=Lax + path=/",
+      "status": "PASS",
+      "ms": 70
+    },
+    {
+      "id": "TC-CAM-010",
+      "title": "Login: wrong password, wrong role, unknown ID -> 401 with no account enumeration",
+      "status": "PASS",
+      "ms": 211
+    },
+    {
+      "id": "TC-CAM-011",
+      "title": "Login input validation: short password / NUL byte / non-string -> 422",
+      "status": "PASS",
+      "ms": 14
+    },
+    {
+      "id": "TC-CAM-012",
+      "title": "Unknown-ID login costs about as much as a wrong-password login (no timing oracle)",
+      "status": "PASS",
+      "ms": 695
+    },
+    {
+      "id": "TC-CAM-013",
+      "title": "Concurrent logins of one account do not block each other behind a row lock",
+      "status": "PASS",
+      "ms": 352,
+      "metrics": {
+        "parallel_logins": 8,
+        "wall_ms": 352
+      }
+    },
+    {
+      "id": "TC-CAM-020",
+      "title": "Create request with copies = 0 -> 422",
+      "status": "PASS",
+      "ms": 9
+    },
+    {
+      "id": "TC-CAM-021",
+      "title": "Create request with copies = 21 -> 422",
+      "status": "PASS",
+      "ms": 6
+    },
+    {
+      "id": "TC-CAM-022",
+      "title": "Create request with copies = -1 -> 422",
+      "status": "PASS",
+      "ms": 5
+    },
+    {
+      "id": "TC-CAM-023",
+      "title": "Create request with copies = 1.5 -> 422",
+      "status": "PASS",
+      "ms": 7
+    },
+    {
+      "id": "TC-CAM-024",
+      "title": "Create request with copies = \"1\" (string) -> 422",
+      "status": "PASS",
+      "ms": 5
+    },
+    {
+      "id": "TC-CAM-025",
+      "title": "Create request with unknown service -> 422",
+      "status": "PASS",
+      "ms": 5
+    },
+    {
+      "id": "TC-CAM-026",
+      "title": "Create request with service_id as string -> 422",
+      "status": "PASS",
+      "ms": 5
+    },
+    {
+      "id": "TC-CAM-027",
+      "title": "Create request with description 1501 chars -> 422",
+      "status": "PASS",
+      "ms": 5
+    },
+    {
+      "id": "TC-CAM-028",
+      "title": "Create request with unknown ticket category -> 422",
+      "status": "PASS",
+      "ms": 7
+    },
+    {
+      "id": "TC-CAM-029",
+      "title": "Create request with copies = 20 (maximum) -> 200",
+      "status": "PASS",
+      "ms": 8
+    },
+    {
+      "id": "TC-CAM-030",
+      "title": "Total amount = fee x copies, frozen at submission",
+      "status": "PASS",
+      "ms": 15
+    },
+    {
+      "id": "TC-CAM-040",
+      "title": "Role matrix: each role is refused the other roles' routes (403)",
+      "status": "PASS",
+      "ms": 84
+    },
+    {
+      "id": "TC-CAM-041",
+      "title": "A student cannot see or act on another student's request (404)",
+      "status": "PASS",
+      "ms": 182
+    },
+    {
+      "id": "TC-CAM-050",
+      "title": "Request numbers are unique and well formed across 30 parallel submissions",
+      "status": "PASS",
+      "ms": 201
+    },
+    {
+      "id": "TC-CAM-051",
+      "title": "Official receipt numbers are sequential with no gaps (6 receipts)",
+      "status": "PASS",
+      "ms": 189
+    },
+    {
+      "id": "TC-CAM-052",
+      "title": "Official receipt numbers stay unique and contiguous under 8 parallel verifications",
+      "status": "PASS",
+      "ms": 254
+    },
+    {
+      "id": "TC-CAM-053",
+      "title": "A rejected duplicate manual OR number does not consume an automatic number",
+      "status": "PASS",
+      "ms": 67
+    },
+    {
+      "id": "TC-CAM-060",
+      "title": "10 parallel start-payment calls create ONE payment and ONE DemoWallet code",
+      "status": "PASS",
+      "ms": 57
+    },
+    {
+      "id": "TC-CAM-061",
+      "title": "Pay in DemoWallet -> 10 parallel check-payment calls record the payment exactly once",
+      "status": "PASS",
+      "ms": 108
+    },
+    {
+      "id": "TC-CAM-062",
+      "title": "Payment not yet made in DemoWallet is NOT recorded by check-payment",
+      "status": "PASS",
+      "ms": 51
+    },
+    {
+      "id": "TC-CAM-063",
+      "title": "Student cannot verify their own payment or release their own document",
+      "status": "PASS",
+      "ms": 34
+    },
+    {
+      "id": "TC-CAM-070",
+      "title": "Read endpoints answer fast: p95 < 250 ms over 30 calls each",
+      "status": "PASS",
+      "ms": 780,
+      "metrics": {
+        "dashboard_p95_ms": 6,
+        "requests_p95_ms": 10,
+        "payment_history_p95_ms": 9,
+        "audit_p95_ms": 6
+      }
+    }
+  ]
+}

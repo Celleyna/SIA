@@ -1,0 +1,15 @@
+{
+  "suite": "regression",
+  "results": [
+    {
+      "id": "TC-REG-001",
+      "title": "Admin navigation smoke test",
+      "status": "PASS"
+    },
+    {
+      "id": "TC-REG-002",
+      "title": "CAMPACT <-> DemoWallet integration flow",
+      "status": "PASS"
+    }
+  ]
+}

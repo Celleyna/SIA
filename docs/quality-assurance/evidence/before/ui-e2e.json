@@ -1,0 +1,45 @@
+{
+  "suite": "ui-e2e",
+  "finished": "2026-12-09T07:37:56.675Z",
+  "results": [
+    {
+      "id": "TC-UI-001",
+      "title": "Student pays in DemoWallet and the screen confirms by itself (no \"Check payment\" click needed)",
+      "status": "FAIL",
+      "ms": 20564,
+      "error": "locator.waitFor: Timeout 20000ms exceeded."
+    },
+    {
+      "id": "TC-UI-002",
+      "title": "A transient 503 on a read is retried automatically and the page still loads",
+      "status": "FAIL",
+      "ms": 10327,
+      "error": "page.waitForFunction: Timeout 10000ms exceeded."
+    },
+    {
+      "id": "TC-UI-003",
+      "title": "Network failure on a save shows a clear message instead of hanging",
+      "status": "FAIL",
+      "ms": 10450,
+      "error": "locator.waitFor: Timeout 10000ms exceeded."
+    },
+    {
+      "id": "TC-UI-004",
+      "title": "Stored XSS: HTML in an announcement is shown as text and never executes",
+      "status": "PASS",
+      "ms": 315
+    },
+    {
+      "id": "TC-UI-005",
+      "title": "Phone width (375 px): sign-in and dashboard have no horizontal scroll",
+      "status": "PASS",
+      "ms": 362
+    },
+    {
+      "id": "TC-UI-006",
+      "title": "Signing out ends the session: back/refresh cannot reopen the dashboard",
+      "status": "PASS",
+      "ms": 480
+    }
+  ]
+}

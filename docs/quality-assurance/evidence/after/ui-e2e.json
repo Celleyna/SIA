@@ -1,0 +1,45 @@
+{
+  "suite": "ui-e2e",
+  "finished": "2026-12-09T07:42:06.532Z",
+  "results": [
+    {
+      "id": "TC-UI-001",
+      "title": "Student pays in DemoWallet and the screen confirms by itself (no \"Check payment\" click needed)",
+      "status": "PASS",
+      "ms": 5851,
+      "metrics": {
+        "auto_confirm_seconds": 5.3
+      }
+    },
+    {
+      "id": "TC-UI-002",
+      "title": "A transient 503 on a read is retried automatically and the page still loads",
+      "status": "PASS",
+      "ms": 1016
+    },
+    {
+      "id": "TC-UI-003",
+      "title": "Network failure on a save shows a clear message instead of hanging",
+      "status": "PASS",
+      "ms": 489
+    },
+    {
+      "id": "TC-UI-004",
+      "title": "Stored XSS: HTML in an announcement is shown as text and never executes",
+      "status": "PASS",
+      "ms": 314
+    },
+    {
+      "id": "TC-UI-005",
+      "title": "Phone width (375 px): sign-in and dashboard have no horizontal scroll",
+      "status": "PASS",
+      "ms": 339
+    },
+    {
+      "id": "TC-UI-006",
+      "title": "Signing out ends the session: back/refresh cannot reopen the dashboard",
+      "status": "PASS",
+      "ms": 470
+    }
+  ]
+}

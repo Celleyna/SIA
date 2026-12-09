@@ -1,0 +1,82 @@
+{
+  "suite": "database",
+  "finished": "2026-12-09T07:36:49.695Z",
+  "results": [
+    {
+      "id": "TC-DB-001",
+      "title": "format_ref pads to width but never truncates (9999 / 10000 / 1,000,000)",
+      "status": "FAIL",
+      "ms": 30,
+      "error": "ERROR:  function format_ref(unknown, integer, integer) does not exist"
+    },
+    {
+      "id": "TC-DB-002",
+      "title": "REQ/TXN defaults use format_ref; a counter past 9999 yields distinct numbers, not duplicates",
+      "status": "FAIL",
+      "ms": 30,
+      "error": "ERROR:  function format_ref(unknown, bigint, integer) does not exist"
+    },
+    {
+      "id": "TC-DB-003",
+      "title": "Gapless counter: a rolled-back transaction does not consume a receipt number",
+      "status": "FAIL",
+      "ms": 29,
+      "error": "ERROR:  function next_gapless(unknown) does not exist"
+    },
+    {
+      "id": "TC-DB-004",
+      "title": "Official receipt default follows campus time (Asia/Manila) and uses the gapless counter",
+      "status": "FAIL",
+      "ms": 29,
+      "error": "The input did not match the regular expression /Asia\\/Manila/. Input:"
+    },
+    {
+      "id": "TC-DB-005",
+      "title": "Audit log is append-only (UPDATE, DELETE and TRUNCATE are refused)",
+      "status": "PASS",
+      "ms": 88
+    },
+    {
+      "id": "TC-DB-006",
+      "title": "Processing is locked until payment is verified (trigger)",
+      "status": "PASS",
+      "ms": 34
+    },
+    {
+      "id": "TC-DB-007",
+      "title": "Only one live payment per request (partial unique index)",
+      "status": "PASS",
+      "ms": 34
+    },
+    {
+      "id": "TC-DB-008",
+      "title": "CHECK constraints: amount = fee x copies, copies 1-20, QR code format, receipt needs reference",
+      "status": "PASS",
+      "ms": 124
+    },
+    {
+      "id": "TC-DB-009",
+      "title": "Mark-ready requires the whole checklist (trigger)",
+      "status": "PASS",
+      "ms": 32
+    },
+    {
+      "id": "TC-DB-010",
+      "title": "Status history is written automatically for every status change",
+      "status": "PASS",
+      "ms": 35
+    },
+    {
+      "id": "TC-DB-011",
+      "title": "Dashboard views run and totals are internally consistent",
+      "status": "PASS",
+      "ms": 171
+    },
+    {
+      "id": "TC-DB-012",
+      "title": "\"Today\" boundaries use campus time: 00:30 PHT counts as today, not yesterday",
+      "status": "PASS",
+      "ms": 27
+    }
+  ]
+}

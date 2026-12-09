@@ -1,0 +1,113 @@
+{
+  "suite": "performance",
+  "finished": "2026-12-09T07:41:46.183Z",
+  "results": [
+    {
+      "id": "TC-PERF-001",
+      "title": "Empty-ledger baseline: single read p95 < 100 ms; 120 concurrent reads p95 < 1.5 s",
+      "status": "PASS",
+      "ms": 599,
+      "metrics": {
+        "label": "empty ledger",
+        "sequential_read": {
+          "n": 20,
+          "p50_ms": 4,
+          "p95_ms": 7,
+          "max_ms": 7,
+          "wall_ms": 0
+        },
+        "read_x120": {
+          "n": 120,
+          "p50_ms": 195,
+          "p95_ms": 312,
+          "max_ms": 331,
+          "wall_ms": 342
+        },
+        "write_x40": {
+          "n": 40,
+          "p50_ms": 101,
+          "p95_ms": 170,
+          "max_ms": 173,
+          "wall_ms": 175
+        }
+      }
+    },
+    {
+      "id": "TC-PERF-002",
+      "title": "Latency does not grow with ledger size (3000 wallets / 15000 transactions seeded)",
+      "status": "PASS",
+      "ms": 1384,
+      "metrics": {
+        "label": "grown ledger",
+        "sequential_read": {
+          "n": 20,
+          "p50_ms": 4,
+          "p95_ms": 7,
+          "max_ms": 7,
+          "wall_ms": 0
+        },
+        "read_x120": {
+          "n": 120,
+          "p50_ms": 145,
+          "p95_ms": 264,
+          "max_ms": 275,
+          "wall_ms": 283
+        },
+        "write_x40": {
+          "n": 40,
+          "p50_ms": 96,
+          "p95_ms": 167,
+          "max_ms": 171,
+          "wall_ms": 173
+        }
+      }
+    },
+    {
+      "id": "TC-PERF-003",
+      "title": "A DemoWallet read is not blocked by an in-flight write burst (reads take no ledger lock)",
+      "status": "PASS",
+      "ms": 339,
+      "metrics": {
+        "read_during_writes": {
+          "n": 10,
+          "p50_ms": 7,
+          "p95_ms": 190,
+          "max_ms": 190,
+          "wall_ms": 0
+        }
+      }
+    },
+    {
+      "id": "TC-PERF-004",
+      "title": "CAMPACT end-to-end payment flow (create -> pay -> check -> verify) completes in under 1.5 s",
+      "status": "PASS",
+      "ms": 59,
+      "metrics": {
+        "flow_ms": 59
+      }
+    },
+    {
+      "id": "TC-PERF-005",
+      "title": "30 students submit and start payment at once: all succeed, no 5xx, p95 < 3 s",
+      "status": "PASS",
+      "ms": 4688,
+      "metrics": {
+        "n": 30,
+        "p50_ms": 236,
+        "p95_ms": 298,
+        "max_ms": 300,
+        "wall_ms": 301
+      }
+    },
+    {
+      "id": "TC-PERF-006",
+      "title": "While the ledger is locked for 16 s, writes fail fast with a retryable 503 (not an endless hang) and recover afterwards",
+      "status": "PASS",
+      "ms": 16056,
+      "metrics": {
+        "wallet_503_after_ms": 5006,
+        "campact_503_after_ms": 5009
+      }
+    }
+  ]
+}

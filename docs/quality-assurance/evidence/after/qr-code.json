@@ -1,0 +1,24 @@
+{
+  "suite": "qr-code",
+  "finished": "2026-12-09T07:41:57.257Z",
+  "results": [
+    {
+      "id": "TC-QR-001",
+      "title": "300 random payment codes (qr_ + 24 hex) all decode back to the exact code",
+      "status": "PASS",
+      "ms": 10582
+    },
+    {
+      "id": "TC-QR-002",
+      "title": "Edge payloads decode: all-zero, all-f, shortest and longest allowed",
+      "status": "PASS",
+      "ms": 133
+    },
+    {
+      "id": "TC-QR-003",
+      "title": "A payload over 32 bytes is refused instead of drawing a corrupt code",
+      "status": "PASS",
+      "ms": 1
+    }
+  ]
+}
