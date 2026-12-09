@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DemoWallet | Simulation</title><link rel="stylesheet" href="styles.css"></head><body><header><strong>◆ DemoWallet</strong><span>SIMULATION ONLY · NO REAL MONEY</span></header><main><section id="onboard">
+  <h1>Your practice wallet</h1>
+  <p>Use a fictional name and a password made for this demo.</p>
+  <p id="onboard-status" class="account-status" role="alert"></p>
+  <form id="sign-in">
+    <h2>Sign in</h2>
+    <label>Username<input name="username" required autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+    <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+    <button>Sign in</button>
+  </form>
+  <details>
+    <summary>Create an account</summary>
+    <form id="create">
+      <label>Demo display name<input name="name" required maxlength="80" placeholder="Demo Student"></label>
+      <label>Username<input name="username" required pattern="[A-Za-z0-9_]{3,32}" title="Use 3–32 letters, numbers or underscores" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+      <label>Password<input name="password" type="password" required minlength="8" maxlength="72" autocomplete="new-password"></label>
+      <button>Create account</button>
+    </form>
+  </details>
+  <details>
+    <summary>Open a wallet with an existing access token</summary>
+    <form id="restore">
+      <label>Existing demo access token<input name="token" required type="password" autocomplete="off"></label>
+      <button class="secondary">Open existing wallet</button>
+    </form>
+  </details>
+</section><section id="dashboard" hidden><div class="top"><div><p class="eyebrow">DEMO WALLET</p><h1 id="name"></h1></div><button id="logout" class="secondary">Sign out</button></div><article class="balance"><span>Available demo credits</span><h2 id="balance">0</h2><label>Wallet ID<input id="wallet-id" readonly></label><button id="copy-id" class="secondary">Copy wallet ID</button><details id="legacy-access" hidden>
+  <summary>Set up account sign-in</summary>
+  <p>Your balance and history carry over. Your old access token stops working once you set up sign-in.</p>
+  <form id="link-account">
+    <label>Username<input name="username" required pattern="[A-Za-z0-9_]{3,32}" title="Use 3–32 letters, numbers or underscores" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+    <label>Password<input name="password" type="password" required minlength="8" maxlength="72" autocomplete="new-password"></label>
+    <p id="link-status" class="account-status" role="alert"></p>
+    <button>Set up sign-in</button>
+  </form>
+  <label>Existing access token<input id="token" readonly type="password"></label>
+  <button id="reveal" class="secondary">Show / hide token</button>
+</details></article><nav aria-label="Wallet actions"><button data-panel="fund">Add credits</button><button data-panel="send">Transfer</button><button data-panel="receive">Request payment</button><button data-panel="pay">Pay request</button></nav><section class="panel" id="fund"><h2>Add demo credits</h2><form id="cash"><label>Amount<input name="amount" type="number" min="1" max="1000000" required></label><button>Add virtual credits</button></form></section><section class="panel" id="send" hidden><h2>Transfer credits</h2><form id="transfer"><label>Recipient wallet ID<input name="recipient" required></label><label>Amount<input name="amount" type="number" min="1" max="1000000" required></label><button>Review transfer</button></form></section><section class="panel" id="receive" hidden><h2>Request payment</h2><form id="request"><label>Amount<input name="amount" type="number" min="1" max="1000000" required></label><button>Generate payment QR</button></form><div id="qr-result"></div></section><section class="panel" id="pay" hidden><h2>Pay a request</h2><form id="lookup"><label>Payment code<input name="code" required placeholder="qr_…"></label><button>Review payment</button></form><label>Or scan a demo QR image (supported browsers)<input id="scan" type="file" accept="image/*"></label></section><section class="panel"><h2>Payment requests</h2><div id="requests"></div></section><section class="panel"><h2>Transaction history</h2><div id="history"></div></section></section><p id="status" role="status" aria-live="polite"></p><dialog id="review"><h2 id="review-title"></h2><p id="review-text"></p><p id="review-error" role="alert"></p><button id="confirm">Confirm simulation</button><button id="dismiss" class="secondary">Cancel</button></dialog><dialog id="receipt"><h2>Simulation receipt</h2><p>Not proof of real payment.</p><pre id="receipt-text"></pre><button id="close-receipt">Close</button></dialog></main><footer>Educational demonstration · All credits are fictional and non-redeemable.</footer><script src="qr.js"></script><script src="app.js"></script></body></html>
